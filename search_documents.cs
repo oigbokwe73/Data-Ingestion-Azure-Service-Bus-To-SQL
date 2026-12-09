@@ -23,12 +23,10 @@ namespace AzureServiceBusToSQL
             _logger = logger;
         }
 
-        private HttpRequest _req;
         private NameValueCollection nvc = new NameValueCollection();
         [Function(nameof(Documents))]
         public string Documents([McpToolTrigger("message","Accept a natural-language question for document retrieval.")]
         ToolInvocationContext context,
-
             [McpToolProperty(
             "message",
             "The user's natural-language question.",
@@ -37,9 +35,7 @@ namespace AzureServiceBusToSQL
         {
 
             _logger.LogInformation("C# HTTP trigger function processed a request.");
-            string requestBody = new StreamReader(_req.Body).ReadToEndAsync().GetAwaiter().GetResult();
-            _req.Headers.ToList().ForEach(item => { nvc.Add(item.Key, item.Value.FirstOrDefault()); });
-            var results = orchrestatorService.Run(requestBody);
+            var results = orchrestatorService.Run(message);
             return results;
         }
        private IOrchestrationService orchrestatorService
