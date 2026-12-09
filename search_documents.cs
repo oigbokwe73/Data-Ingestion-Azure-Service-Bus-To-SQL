@@ -1,50 +1,49 @@
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Azure.Functions.Worker;
+using Microsoft.Azure.Functions.Worker.Extensions.Mcp;
 using Microsoft.Extensions.Logging;
 using System.Collections.Specialized;
-using System.Linq;
 using System.IO;
-using Xenhey.BPM.Core.Net8.Implementation;
+using System.Linq;
+using System.Threading.Tasks;
 using Xenhey.BPM.Core.Net8;
-using Microsoft.Azure.Functions.Worker;
+using Xenhey.BPM.Core.Net8.Implementation;
 
 namespace AzureServiceBusToSQL
 {
-    public class search_documents
+
+    public class Search_Documents
     {
+
         private readonly ILogger _logger;
 
-        public search_documents(ILogger<search_documents> logger)
+        public Search_Documents(ILogger<Search_Documents> logger)
         {
             _logger = logger;
         }
 
         private HttpRequest _req;
         private NameValueCollection nvc = new NameValueCollection();
-        [Function("search_documents")]
-        public async Task<IActionResult> Run([HttpTrigger(AuthorizationLevel.Anonymous, "post", Route = null)]
-            HttpRequest req)
+        [Function(nameof(Documents))]
+        public string Documents([McpToolTrigger("message","Accept a natural-language question for document retrieval.")]
+        ToolInvocationContext context,
+
+            [McpToolProperty(
+            "message",
+            "The user's natural-language question.",
+            true)]
+        string message)
         {
             _req = req;
 
             _logger.LogInformation("C# HTTP trigger function processed a request.");
-            string requestBody = await new StreamReader(_req.Body).ReadToEndAsync();
+            string requestBody = new StreamReader(_req.Body).ReadToEndAsync().GetAwaiter().GetResult();
             _req.Headers.ToList().ForEach(item => { nvc.Add(item.Key, item.Value.FirstOrDefault()); });
             var results = orchrestatorService.Run(requestBody);
-            return resultSet(results);
-
+            return results;
         }
-
-        private ActionResult resultSet(string reponsePayload)
-        {
-            var returnContent = new ContentResult();
-            var mediaSelectedtype = nvc.Get("Content-Type");
-            returnContent.Content = reponsePayload;
-            returnContent.ContentType = mediaSelectedtype;
-            return returnContent;
-        }
-        private IOrchestrationService orchrestatorService
+       private IOrchestrationService orchrestatorService
         {
             get
             {
