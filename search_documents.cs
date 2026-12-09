@@ -35,7 +35,6 @@ namespace AzureServiceBusToSQL
             true)]
         string message)
         {
-            _req = req;
 
             _logger.LogInformation("C# HTTP trigger function processed a request.");
             string requestBody = new StreamReader(_req.Body).ReadToEndAsync().GetAwaiter().GetResult();
