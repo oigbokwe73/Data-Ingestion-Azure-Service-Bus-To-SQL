@@ -44,7 +44,7 @@ namespace AzureServiceBusToSQL
                 fileDetails.Add("FileName",item.FileName);
                 response.Add(fileDetails);
                 nvc.Remove("FileName");
-                nvc.Remove("FileContentType");
+                nvc.Remove("FileContentType"); 
                 nvc.Remove("FileLength");
             }
 
