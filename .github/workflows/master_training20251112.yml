@@ -11,7 +11,7 @@ on:
 
 env:
   AZURE_FUNCTIONAPP_PACKAGE_PATH: '.' # set this to the path to your web app project, defaults to the repository root
-  DOTNET_VERSION: '8.0.x' # set this to the dotnet version to use
+  DOTNET_VERSION: '10.0' # set this to the dotnet version to use
 
 jobs:
   build-and-deploy:
@@ -39,9 +39,9 @@ jobs:
       - name: Login to Azure
         uses: azure/login@v2
         with:
-          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_5012246112FE48869B7EAF658B7C8F5A }}
-          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_12FBA516A9394A9784AA7BB99AF97319 }}
-          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_333FCB62F7894304BF58BEB4C1A4C7D2 }}
+          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_F09AC8A8CF3E4333B475C92D4973C804 }}
+          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_F9CBD0188FFD40449F181B0D523CF833 }}
+          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_EC094B430D374BDEB9A3439983A08BEA }}
 
       - name: 'Run Azure Functions Action'
         uses: Azure/functions-action@v1
